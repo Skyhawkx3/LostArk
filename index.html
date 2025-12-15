@@ -235,8 +235,8 @@
 
 <div class="page">
   <div class="half left">
-    <h2 class="section-title">Class Inventory</h2>
-    <table aria-label="Class inventory">
+    <h2 class="section-title">Order Inventory</h2>
+    <table aria-label="Order inventory">
       <thead><tr><th>Gem</th><th>Will</th><th>Pts</th><th>Qty</th></tr></thead>
       <tbody>
         <tr><td><span style="color:#ff5252">A</span></td><td>3</td><td>5</td><td><input id="class_A" type="number" min="0" value="0"></td></tr>
@@ -264,8 +264,8 @@
   </div>
 
   <div class="half right">
-    <h2 class="section-title">General Inventory</h2>
-    <table aria-label="General inventory">
+    <h2 class="section-title">Chaos Inventory</h2>
+    <table aria-label="Chaos inventory">
       <thead><tr><th>Gem</th><th>Will</th><th>Pts</th><th>Qty</th></tr></thead>
       <tbody>
         <tr><td><span style="color:#ff5252">A</span></td><td>3</td><td>5</td><td><input id="general_A" type="number" min="0" value="0"></td></tr>
@@ -303,12 +303,12 @@
 
 <div id="resultsArea">
   <div class="results-half" id="classResults">
-    <h3 class="res-title">Class Optimization</h3>
+    <h3 class="res-title">Order Optimization</h3>
     <div id="classResultsInner" class="small">Pending calculation...</div>
   </div>
 
   <div class="results-half" id="generalResults">
-    <h3 class="res-title">General Optimization</h3>
+    <h3 class="res-title">Chaos Optimization</h3>
     <div id="generalResultsInner" class="small">Pending calculation...</div>
   </div>
 </div>
@@ -329,7 +329,7 @@ const ASTROGEMS = {
   K: { will: 5, points: 3 },
   L: { will: 6, points: 5 }
 };
-const CORE_WILL = { Relic: 15, Ancient: 17 };
+const CORE_WILL = { Legendary: 12, Relic: 15, Ancient: 17 };
 const MAX_SLOTS = 4;
 const MAX_CORES = 3;
 
@@ -355,6 +355,7 @@ function buildCoreConfig(containerId, prefix){
     div.innerHTML = `
       <label>Core ${i} Type:
         <select id="${prefix}_core${i}_rarity" style="color:${i===1?'#d48f45':'#e0e0e0'}">
+          <option value="Legendary">Legendary (12 WP)</option>
           <option value="Relic">Relic (15 WP)</option>
           <option value="Ancient">Ancient (17 WP)</option>
         </select>
@@ -566,7 +567,7 @@ function buildGemCards(combo){
   return combo.map(t => {
     const c = t.toUpperCase();
     const info = ASTROGEMS[c];
-    return `<div class="gem-card gem-${c}"><div class="gem-type">${c}</div><div class="gem-sub">${info.points}★ ${info.will}W</div></div>`;
+    return `<div class="gem-card gem-${c}"><div class="gem-type">${c}</div><div class="gem-sub">${info.will}W ${info.points}★</div></div>`;
   }).join('');
 }
 
